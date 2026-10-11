@@ -1,5 +1,23 @@
 # Installation
 
+## Quick start
+
+For a BC-250 that already runs Windows 11 with Secure Boot off and a monitor on the DisplayPort output:
+
+1. Open the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases). Under the newest release, click
+   **Assets** to open its list of files.
+2. Download `amdgpu-wddm-tester-<version>.zip`. Do not download "Source code": it does not hold the driver.
+3. **Unpack the zip file** to a local folder, for example `C:\amdgpu-wddm-tester`. Right-click the zip file,
+   select **Extract All...**, then **Extract**. The installer does not work from inside the zip file.
+4. In the unpacked folder, right-click `install.cmd` and select **Run as administrator**.
+5. Type `YES` when the installer asks to turn on test signing. Windows restarts.
+6. Log on. The installer starts again by itself: accept the administrator prompt. It installs the driver, and
+   Windows restarts again.
+7. Log on. Do not close the small blue window in the top-left corner: it confirms the start of the driver. The
+   installer then verifies the driver and ends with `Verification passed`.
+
+The sections below explain each step, what to do when a step fails, and the settings of the BIOS and of Windows.
+
 This page installs the amdgpu-wddm driver on an ASRock BC-250 with Windows 11. Read it once from start to end
 before you start. Each step takes a few minutes. The whole installation needs two restarts of Windows.
 
