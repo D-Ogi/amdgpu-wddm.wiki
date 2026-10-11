@@ -9,12 +9,17 @@ For a BC-250 that already runs Windows 11 with Secure Boot off and a monitor on 
 2. Download `amdgpu-wddm-tester-<version>.zip`. Do not download "Source code": it does not hold the driver.
 3. **Unpack the zip file** to a local folder, for example `C:\amdgpu-wddm-tester`. Right-click the zip file,
    select **Extract All...**, then **Extract**. The installer does not work from inside the zip file.
-4. In the unpacked folder, right-click `install.cmd` and select **Run as administrator**.
-5. Type `YES` when the installer asks to turn on test signing. Windows restarts.
-6. Log on. The installer starts again by itself: accept the administrator prompt. It installs the driver, and
-   Windows restarts again.
-7. Log on. Do not close the small blue window in the top-left corner: it confirms the start of the driver. The
-   installer then verifies the driver and ends with `Verification passed`.
+4. In the unpacked folder, open the folder `setup` and double-click `amdgpu_wddm_setup.exe`. Accept the
+   administrator prompt.
+5. The window checks the computer and shows what it will change. Give the consent for Windows test mode. The
+   window installs the driver. Before each restart it asks: click **Restart now**.
+6. Log on after each restart (two in total). The window starts again by itself: accept the administrator prompt.
+7. Do not close the small blue window in the top-left corner after logon: it confirms the start of the driver.
+   At the end the setup window shows the result.
+
+Without the window: right-click `install.cmd`, select **Run as administrator**, type `YES`, and log on after each
+of the two restarts. The setup window installs the driver only. For llama.cpp, Ollama or a model, use
+`install.cmd`.
 
 The sections below explain each step, what to do when a step fails, and the settings of the BIOS and of Windows.
 
@@ -31,9 +36,12 @@ Use this package on a BC-250 only. On every other computer the installer stops a
 - An ASRock BC-250 board.
 - An NVMe drive for Windows alone. Dual boot with Linux is not supported. If the board now runs a Linux
   distribution, Windows replaces it.
-- A monitor with a DisplayPort input and a DisplayPort cable. Connect the monitor to the board directly. Do not
-  use a DP-to-HDMI, DP-to-DVI or DP-to-VGA adapter. An adapter is not tested, and it can stop the driver from
-  starting. Read the note in [Troubleshooting](Troubleshooting).
+- A monitor with a DisplayPort input and a DisplayPort cable, connected to the board directly. This is the
+  configuration the driver is tested on, with every resolution and the sound over DisplayPort.
+- A monitor with an HDMI input works through a passive DP-to-HDMI adapter from release 0.7.216.100-tester.28 on,
+  with limits: one picture mode (the mode that the board chose at power-on), no sound over HDMI, and a restart
+  of Windows after a cable change. DP-to-DVI and DP-to-VGA adapters are not tested. Read the note in
+  [Troubleshooting](Troubleshooting).
 - A keyboard on the board.
 - Windows 11 x64, build 22000 or later, installed and working. During the Windows installation the board uses
   the Microsoft Basic Display Adapter of Windows, which draws the picture with the processor.

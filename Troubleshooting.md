@@ -127,14 +127,18 @@ board the firmware always hands over the native mode of the monitor. A board tha
 example 800x600, is a case that is under investigation in
 [issue #38](https://github.com/D-Ogi/amdgpu-wddm/issues/38).
 
-The driver refuses the start when the timing generator does not drive a plain DisplayPort signal at exactly the
-size that was handed over. Three causes are possible, and the release does not yet say which one it is:
+Up to release 0.7.216.100-tester.27 the driver refused the start when the board sent HDMI signals through a passive
+DP-to-HDMI adapter. From 0.7.216.100-tester.28 on, the driver starts with such an adapter and keeps the mode that
+the board chose at power-on: one mode only, no sound over HDMI, and a restart of Windows after a cable change.
 
-- The signal goes out through a passive DP-to-HDMI or DP-to-DVI adapter.
-- The firmware scales a small picture to a larger signal.
+The driver still refuses the start in two cases:
+
+- The firmware scales a small picture, for example 800x600, to a larger signal.
 - The picture runs on the second display pipe.
 
-Connect the monitor with a DisplayPort cable directly, without an adapter, and try one more start.
+From tester.28 on, `verify.cmd` in `C:\Program Files\amdgpu-wddm` shows the step that failed and the measured
+timing values. Attach its output to your issue. To test, connect the monitor with a DisplayPort cable directly,
+without an adapter, and try one more start.
 
 In your issue, please answer these questions:
 
