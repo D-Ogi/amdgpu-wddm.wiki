@@ -37,7 +37,7 @@ changed nothing at that point. Correct the item that the line names and run `ins
 | Line | What to do |
 | --- | --- |
 | `BC-250 GPU` | This package is for the ASRock BC-250 only. It changes nothing on another computer. |
-| `Secure Boot` | Turn Secure Boot off in the BIOS setup. Windows does not load a test-signed driver while it is on. |
+| `Secure Boot` | Windows does not load a test-signed driver while Secure Boot is on. The stock BC-250 BIOS has no Secure Boot option, so this result means a modified BIOS (turn it off under Security > Secure Boot) or a wrong read: run `Confirm-SecureBootUEFI` as administrator and report the result in an issue. |
 | `Visual C++ runtime` | Install the Microsoft Visual C++ 2015-2022 Redistributable (x64). |
 | `free space` | Make 2 GB free on the system drive. |
 | `GPU firmware` | The computer cannot reach the download addresses, or a file has a different SHA256. Connect the computer to the internet, or download the files on another computer and use `install.cmd -FirmwareDir <folder>`. |

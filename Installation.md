@@ -59,9 +59,11 @@ You do not need a second graphics card. The BC-250 GPU drives the monitor.
 
 Restart the board and push `Del` (or `F2`) to open the BIOS setup.
 
-- **Secure Boot: off.** Windows does not load a test-signed driver while Secure Boot is on. On most firmware
-  versions the setting is under Security > Secure Boot. Set it to Disabled. The installer reads this setting and
-  stops if it is on.
+- **Secure Boot: off.** Windows does not load a test-signed driver while Secure Boot is on. The stock BC-250
+  BIOS versions P2.00, P3.00 and P5.00 have no Secure Boot option: Secure Boot is not built in, so it is always
+  off and there is nothing to change. A modified BIOS can have the option, usually under Security > Secure Boot;
+  set it to Disabled. The installer reads this setting and stops if it is on. To check it yourself, run
+  `Confirm-SecureBootUEFI` in PowerShell as administrator: `False` or "not supported" means off.
 - **A modded BIOS is not tested.** The driver is tested on the stock BIOS only. If your board has a modded
   firmware with a core unlock or other changes, the driver can behave in a way we have not seen.
 
