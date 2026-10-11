@@ -60,11 +60,20 @@ during the installation.
 
 ## 4. Download and unpack the release
 
-1. Open the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases) and download the zip file of the
-   newest release.
-2. Unpack the zip file to a local folder, for example `C:\amdgpu-wddm-tester`. Do not start the installer from
+1. Open the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases). The newest release is at the top.
+   It has the label **Pre-release**, because every release of this driver is a tester release.
+2. Scroll down to the end of the release notes of that release, to the heading **Assets**. If you do not see a
+   list of files under it, click **Assets** to open the list. GitHub shows the list closed for most
+   releases.
+3. In the list, click the file `amdgpu-wddm-tester-<version>.zip`, for example
+   `amdgpu-wddm-tester-0.7.216.100-tester.27.zip` (about 90 MB). This is the driver package.
+   - Do not download **Source code (zip)** or **Source code (tar.gz)**. They hold the source files only, not
+     the driver, and the installer is not in them.
+   - You do not need the other zip files of the list, for example `llama.cpp-hip-...zip`, to install the
+     driver. They are optional extras for language models. The release notes say how to use them.
+4. Unpack the zip file to a local folder, for example `C:\amdgpu-wddm-tester`. Do not start the installer from
    inside the zip file and do not start it from a network drive.
-3. Read `INSTALL.md` and `RELEASE-NOTES.md` in that folder. The release notes name the known issues of that
+5. Read `INSTALL.md` and `RELEASE-NOTES.md` in that folder. The release notes name the known issues of that
    release.
 
 Before you start: make a backup of the data on the board that you want to keep. If BitLocker is on, write down

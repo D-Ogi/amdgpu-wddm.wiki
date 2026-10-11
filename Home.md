@@ -20,7 +20,9 @@ It is not ready for daily use.
 
 ## Download
 
-Get the newest package from the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases).
+Get the newest package from the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases): click
+**Assets** under the newest release to open its list of files, and download `amdgpu-wddm-tester-<version>.zip`.
+[Installation](Installation), step 4, shows each click.
 Each package contains the kernel-mode driver, the user-mode drivers, the installer and amdgpu-wddm Control.
 Install the three of them from one package. Do not mix the files of two releases.
 
