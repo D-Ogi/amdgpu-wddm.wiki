@@ -36,8 +36,9 @@ A modified BIOS can behave in another way. The driver is tested on the stock BIO
 - An official Windows 11 image. The
   [Microsoft download page](https://www.microsoft.com/software-download/windows11) has
   **Download Windows 11 Disk Image (ISO) for x64 devices** and **Create Windows 11 Installation Media**, which is
-  the Media Creation Tool. Take Windows 11 Home or Pro, x64, in a version that
-  [Installation](Installation#windows-versions) names.
+  the Media Creation Tool. Both give the newest version of Windows 11 only (26H2 since September 2026), and that
+  is the version to take. Take Windows 11 Home or Pro, x64. [Installation](Installation#windows-versions) names
+  the versions that we support.
 - For route A: Rufus, from [rufus.ie](https://rufus.ie/). Rufus is open-source software under the GNU General
   Public License version 3. It writes the stick, and it switches the checks of Windows Setup off.
 

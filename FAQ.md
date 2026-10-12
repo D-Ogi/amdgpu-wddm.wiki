@@ -11,7 +11,7 @@ No. Dual boot is not supported. Give Windows its own NVMe drive.
 
 ## Which Windows do I need, and how do I install it?
 
-Windows 11 x64 Home or Pro, version 23H2, 24H2 or 25H2, and the newer versions for everyone. Install it from
+Windows 11 x64 Home or Pro, version 23H2, 24H2, 25H2 or 26H2, and the newer versions for everyone. Install it from
 the official Microsoft ISO file or the Microsoft Media Creation Tool. The board has no TPM 2.0 and no Secure
 Boot, so the installation stick must switch that check of Windows Setup off:
 [Make the Windows 11 stick](Install-media) gives every step. Then run the driver installer, as you would run the

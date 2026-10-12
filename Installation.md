@@ -2,7 +2,7 @@
 
 ## Quick start
 
-For a BC-250 that already runs Windows 11 Home or Pro, version 23H2, 24H2 or 25H2 ([Windows versions](#windows-versions)),
+For a BC-250 that already runs Windows 11 Home or Pro, version 23H2, 24H2, 25H2 or 26H2 ([Windows versions](#windows-versions)),
 with Secure Boot off and a monitor on the DisplayPort output:
 
 1. Open the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases). Under the newest release, click
@@ -44,7 +44,7 @@ Use this package on a BC-250 only. On every other computer the installer stops a
   cable change. From 0.7.216.100-tester.29 on, the sound goes over HDMI too. DP-to-DVI and DP-to-VGA adapters are
   not tested. Read the note in [Troubleshooting](Troubleshooting).
 - A keyboard on the board.
-- Windows 11 x64 Home or Pro, version 23H2, 24H2 or 25H2, installed and working. The table below gives the
+- Windows 11 x64 Home or Pro, version 23H2, 24H2, 25H2 or 26H2, installed and working. The table below gives the
   versions. During the Windows installation the board uses the Microsoft Basic Display Adapter of Windows, which
   draws the picture with the processor.
 - A local account with administrator rights.
@@ -59,14 +59,17 @@ You do not need a second graphics card. The BC-250 GPU drives the monitor.
 
 ### Windows versions
 
-We support the three newest versions of Windows 11 that Microsoft releases to everyone, and the newer ones when
-they come out. Use Windows 11 Home or Pro from the official Microsoft ISO file or the Media Creation Tool.
+We support Windows 11 23H2 and every newer version that Microsoft releases to everyone. Use Windows 11 Home or
+Pro from the official Microsoft ISO file or the Media Creation Tool. Both give the newest version only: since
+September 2026 that is 26H2. You cannot choose an older version there, and Microsoft no longer offers 23H2 for
+download. Microsoft stopped the updates of 23H2 Home and Pro in November 2025. Install the newest version.
 
 | Windows 11 | Build | Status |
 |---|---|---|
-| 25H2 | 26200 | Supported. It runs on our test board. The driver tests on it are in progress. |
-| 24H2 | 26100 | Supported. It runs on our test board. The driver tests on it are in progress. |
-| 23H2 | 22631 | Supported. Our test board runs the driver on Windows 11 Pro 23H2 every day. |
+| 26H2 | 26300 | Supported. The version that the Media Creation Tool gives now. tester.29 does not start the GPU here (Code 43). The next release fixes that. |
+| 25H2 | 26200 | Supported. tester.29 does not start the GPU here (Code 43). The next release fixes that. |
+| 24H2 | 26100 | Supported. tester.29 does not start the GPU here (Code 43). The next release fixes that. |
+| 23H2 | 22631 | Supported. Our test board runs the driver on Windows 11 Pro 23H2 every day. One tester on a recent 23H2 build also got Code 43 with tester.29, and the next release fixes that too. |
 | A newer version for everyone | | Supported. |
 | IoT Enterprise LTSC 2024, Enterprise LTSC 2024 | 26100 | Not tested. These editions remove parts of Windows. Use Home or Pro. |
 | Insider Preview (Canary, Dev, Beta) | | Not supported. |
