@@ -7,9 +7,9 @@ For a BC-250 that already runs Windows 11 with Secure Boot off and a monitor on 
 1. Open the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases). Under the newest release, click
    **Assets** to open its list of files.
 2. Download `amdgpu-wddm-tester-<version>.zip`. Do not download "Source code": it does not hold the driver.
-3. **Unpack the zip file** to a local folder, for example `C:\amdgpu-wddm-tester`. Right-click the zip file,
+3. **Unpack the whole zip file** to a local folder, for example `C:\amdgpu-wddm-tester`. Right-click the zip file,
    select **Extract All...**, then **Extract**. The installer does not work from inside the zip file.
-4. In the unpacked folder, open the folder `setup` and double-click `amdgpu_wddm_setup.exe`. Accept the
+4. The unpacked folder holds one file, `setup.exe`, and one folder, `files`. Double-click `setup.exe`. Accept the
    administrator prompt.
 5. The window checks the computer and shows what it will change. Give the consent for Windows test mode. The
    window installs the driver. Before each restart it asks: click **Restart now**.
@@ -17,9 +17,9 @@ For a BC-250 that already runs Windows 11 with Secure Boot off and a monitor on 
 7. Do not close the small blue window in the top-left corner after logon: it confirms the start of the driver.
    At the end the setup window shows the result.
 
-Without the window: right-click `install.cmd`, select **Run as administrator**, type `YES`, and log on after each
-of the two restarts. The setup window installs the driver only. For llama.cpp, Ollama or a model, use
-`install.cmd`.
+Without the window: open a command prompt as administrator, go to the folder `files` and type
+`install.cmd -Console`. Type `YES`, and log on after each of the two restarts. Section 7 has the steps. The setup
+window installs the driver only. For llama.cpp, Ollama or a model, use `install.cmd`.
 
 The sections below explain each step, what to do when a step fails, and the settings of the BIOS and of Windows.
 
@@ -39,9 +39,9 @@ Use this package on a BC-250 only. On every other computer the installer stops a
 - A monitor with a DisplayPort input and a DisplayPort cable, connected to the board directly. This is the
   configuration the driver is tested on, with every resolution and the sound over DisplayPort.
 - A monitor with an HDMI input works through a passive DP-to-HDMI adapter from release 0.7.216.100-tester.28 on,
-  with limits: one picture mode (the mode that the board chose at power-on), no sound over HDMI, and a restart
-  of Windows after a cable change. DP-to-DVI and DP-to-VGA adapters are not tested. Read the note in
-  [Troubleshooting](Troubleshooting).
+  with limits: one picture mode (the mode that the board chose at power-on) and a restart of Windows after a
+  cable change. From 0.7.216.100-tester.29 on, the sound goes over HDMI too. DP-to-DVI and DP-to-VGA adapters are
+  not tested. Read the note in [Troubleshooting](Troubleshooting).
 - A keyboard on the board.
 - Windows 11 x64, build 22000 or later, installed and working. During the Windows installation the board uses
   the Microsoft Basic Display Adapter of Windows, which draws the picture with the processor.
@@ -61,9 +61,11 @@ Restart the board and push `Del` (or `F2`) to open the BIOS setup.
 
 - **Secure Boot: off.** Windows does not load a test-signed driver while Secure Boot is on. The stock BC-250
   BIOS versions P2.00, P3.00 and P5.00 have no Secure Boot option: Secure Boot is not built in, so it is always
-  off and there is nothing to change. A modified BIOS can have the option, usually under Security > Secure Boot;
-  set it to Disabled. The installer reads this setting and stops if it is on. To check it yourself, run
-  `Confirm-SecureBootUEFI` in PowerShell as administrator: `False` or "not supported" means off.
+  off and there is nothing to change. A modified BIOS can have the option, usually under Security > Secure Boot.
+  Set it to Disabled. The installer reads this setting and stops if it is on. On the stock BIOS the installer
+  shows Secure Boot `off (not built into the firmware)` and names where it read that. To check it yourself, run
+  `Confirm-SecureBootUEFI` in PowerShell as administrator: `False` or "not supported" means off. The red error
+  "Variable is currently undefined" also means off: the stock BIOS gives it.
 - **A modded BIOS is not tested.** The driver is tested on the stock BIOS only. If your board has a modded
   firmware with a core unlock or other changes, the driver can behave in a way we have not seen.
 
@@ -94,15 +96,19 @@ during the installation.
    list of files under it, click **Assets** to open the list. GitHub shows the list closed for most
    releases.
 3. In the list, click the file `amdgpu-wddm-tester-<version>.zip`, for example
-   `amdgpu-wddm-tester-0.7.216.100-tester.27.zip` (about 90 MB). This is the driver package.
+   `amdgpu-wddm-tester-0.7.216.100-tester.29.zip` (about 93 MB). This is the driver package.
    - Do not download **Source code (zip)** or **Source code (tar.gz)**. They hold the source files only, not
      the driver, and the installer is not in them.
    - You do not need the other zip files of the list, for example `llama.cpp-hip-...zip`, to install the
      driver. They are optional extras for language models. The release notes say how to use them.
-4. Unpack the zip file to a local folder, for example `C:\amdgpu-wddm-tester`. Do not start the installer from
-   inside the zip file and do not start it from a network drive.
-5. Read `INSTALL.md` and `RELEASE-NOTES.md` in that folder. The release notes name the known issues of that
-   release.
+4. Unpack the whole zip file to a local folder, for example `C:\amdgpu-wddm-tester`. Do not start the installer
+   from inside the zip file and do not start it from a network drive.
+5. From 0.7.216.100-tester.29 on, the unpacked folder holds two items: `setup.exe`, which you double-click, and
+   the folder `files`, which holds everything else. `setup.exe` needs `files` next to it. Do not copy
+   `setup.exe` out on its own. To carry the package to another computer or to a memory stick, copy the whole
+   unpacked folder.
+6. Read `INSTALL.md` and `RELEASE-NOTES.md` in the folder `files`. The release notes name the known issues of
+   that release.
 
 Before you start: make a backup of the data on the board that you want to keep. If BitLocker is on, write down
 your recovery key. Open a command prompt as administrator and type:
@@ -113,35 +119,31 @@ manage-bde -protectors -get C:
 
 ## 5. A dry run first (optional)
 
-A dry run does every check and prints every change, and it changes nothing. In the unpacked folder, open a
-command prompt and type:
+A dry run does every check and prints every change, and it changes nothing. Open a command prompt, go to the
+folder `files` of the unpacked folder and type `install.cmd -DryRun`:
 
 ```
+cd /d C:\amdgpu-wddm-tester\files
 install.cmd -DryRun
 ```
 
-The preflight table is the first thing the installer prints. Every line must show `ok` or `warn`. The table
-below comes from a real dry run:
+The preflight table is the first thing the installer prints. Every line must show `ok` or `warn`. The start of
+the output looks like this:
 
 ```
 amdgpu-wddm tester installer - DRY RUN, nothing will be changed
-   package: C:\amdgpu-wddm-tester
+   package: C:\amdgpu-wddm-tester\files
    install root: C:\Program Files\amdgpu-wddm
 
 == Preflight
-   [ok  ] package integrity      88 files match manifest.json (version 0.7.216.100-tester.27)
-   [ok  ] Windows                Microsoft Windows 11 Pro build 26200
-   [ok  ] Secure Boot            off
-   [ok  ] Memory integrity       off
-   [ok  ] Visual C++ runtime     present
-   [ok  ] free space             135.6 GB free on C:
-   [ok  ] GPU firmware           download from linux-firmware 2b8daaf611fbade74f26a5b58ec1defe6a02f5e0: git.kernel.org, gitlab.com reachable
+   [ok  ] package integrity      ...
 ```
 
-Your table has three more lines. The table above does not show them, because a command prompt that you did not
-start as administrator cannot read Secure Boot, the boot options and BitLocker. The `administrator`, `test
-signing` and `BitLocker` lines then report an unknown state. This is normal in a dry run. The real installation
-starts as administrator and reads the three values.
+Then the table has one line for each check, for example `Windows`, `BC-250 GPU`, `Secure Boot`, `Visual C++
+runtime`, `free space` and `GPU firmware`. A command prompt that you did not start as administrator cannot read
+Secure Boot, the boot options and BitLocker. The `administrator` line then shows `warn`, and these values read
+as unknown. This is normal in a dry run. The real installation starts as administrator and reads the three
+values.
 
 A `fail` line stops the installer, and the table says what to correct. When the installer stops at preflight, it
 has changed nothing. On a computer that is not a BC-250 the table holds this line, and the installer ends like
@@ -164,11 +166,22 @@ Without an internet connection on the board:
 
 1. Download the files on another computer, with the addresses from `INSTALL.md`. Keep the file names.
 2. Copy them to one folder on the board, for example `C:\amdgpu-wddm-firmware`.
-3. Start the installer with that folder: `install.cmd -FirmwareDir C:\amdgpu-wddm-firmware`.
+3. Open a command prompt as administrator in the folder `files` of the package. Start the installer with the
+   firmware folder: `install.cmd -FirmwareDir C:\amdgpu-wddm-firmware`.
 
 ## 7. Run the installer
 
-1. In the unpacked folder, right-click `install.cmd` and select **Run as administrator**.
+The setup window of the quick start runs the same phases and shows each stage. This section gives the steps on
+the command line.
+
+1. Open a command prompt as administrator. Go to the folder `files` of the unpacked folder and type
+   `install.cmd -Console`. With no switch, `install.cmd` opens the setup window instead.
+
+```
+cd /d C:\amdgpu-wddm-tester\files
+install.cmd -Console
+```
+
 2. Read the preflight table. Correct every `fail` line and start the installer again.
 3. **Phase 1.** The installer makes a System Restore point, if System Protection is on, and asks for permission
    to turn on test signing. Type `YES` to continue. If BitLocker is on, the installer asks whether you have the
@@ -194,6 +207,11 @@ Verification passed. The BC-250 runs on the amdgpu-wddm driver.
 ```
 
 You can run the verification again at any time. Start `verify.cmd` in `C:\Program Files\amdgpu-wddm`.
+
+If the verification finds that the driver did not start, the installer collects the details by itself. It
+writes one file, `diagnostics-<time>.txt`, next to its log in `C:\ProgramData\amdgpu-wddm\installer`, and prints
+its path in its last lines. The setup window puts the same file into the support file that it saves. Send that
+file with your report. Nothing is sent by itself.
 
 ## 8. The small blue window after logon
 
@@ -278,9 +296,10 @@ before it resets the graphics.
 
 ## 10. Update to a new release
 
-1. Download the new zip file and unpack it to a **new** folder.
-2. Run its `install.cmd` as administrator. You do not have to uninstall first.
-3. The installer prints `upgrading <old> -> <new>`, keeps the files that did not change, replaces the others and
+1. Download the new zip file and unpack the whole zip file to a **new** folder.
+2. Double-click its `setup.exe`, or run `install.cmd` in its folder `files` as administrator. You do not have to
+   uninstall first.
+3. The installer shows `upgrading <old> -> <new>`, keeps the files that did not change, replaces the others and
    restarts the computer.
 
 An upgrade keeps the settings that you changed, for example the clock ceiling, the desktop route and the
@@ -288,11 +307,12 @@ settings of your games. The output shows each value as `new`, `unchanged`, `KEPT
 default).
 
 A re-run of the release that is already installed and verified does nothing. To install the same release again,
-use `install.cmd -Repair`.
+use `install.cmd -Repair` in the folder `files`.
 
 ## 11. Uninstall
 
-1. Run `uninstall.cmd` as administrator. It is in the package folder and in `C:\Program Files\amdgpu-wddm`.
+1. Run `uninstall.cmd` as administrator. It is in the folder `files` of the package and in
+   `C:\Program Files\amdgpu-wddm`.
 2. Type `YES`. The uninstaller removes the driver, the files, the registry values, the scheduled task and the
    certificate. The GPU goes back to the Microsoft Basic Display Adapter.
 3. The uninstaller asks whether it must turn test signing off again. You can answer in advance with
@@ -304,3 +324,18 @@ The uninstaller keeps `C:\ProgramData\amdgpu-wddm\control`, which holds the sett
 of the Control application. Delete it yourself if you do not need it.
 
 You can also use the System Restore point "amdgpu-wddm before install", if the installer made one.
+
+### The uninstaller of 0.7.216.100-tester.28 stops
+
+The uninstaller of 0.7.216.100-tester.28 stops before it removes anything, and it leaves the installation as it
+was. The simpler way out is to install 0.7.216.100-tester.29 or later first, because that installation brings a
+fixed uninstaller. Then run `uninstall.cmd` again.
+
+To remove 0.7.216.100-tester.28 without a newer installation, set the rights of its folder first. Open a command
+prompt as administrator and run:
+
+```
+icacls C:\ProgramData\amdgpu-wddm /inheritance:r /grant:r *S-1-5-32-544:(OI)(CI)F *S-1-5-18:(OI)(CI)F *S-1-5-32-545:(OI)(CI)RX
+```
+
+Then run `uninstall.cmd` again.

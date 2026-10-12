@@ -89,3 +89,6 @@ Adapter again, so a broken start cannot repeat forever.
 
 Run `uninstall.cmd` as administrator and restart. [Installation](Installation) has the steps. The System Restore
 point "amdgpu-wddm before install" is a second way back, if the installer made one.
+
+The uninstaller of 0.7.216.100-tester.28 stops before it removes anything. [Installation](Installation), section
+11, says what to do.

@@ -32,22 +32,23 @@ The message usually means that Setup cannot read its own installation files from
 ## The installer stops at preflight
 
 The preflight table prints one line for each check. A `fail` line stops the installer, and the installer has
-changed nothing at that point. Correct the item that the line names and run `install.cmd` again.
+changed nothing at that point. Correct the item that the line names and start the installer again: `setup.exe`,
+or `install.cmd` in the folder `files` of the package.
 
 | Line | What to do |
 | --- | --- |
 | `BC-250 GPU` | This package is for the ASRock BC-250 only. It changes nothing on another computer. |
-| `Secure Boot` | Windows does not load a test-signed driver while Secure Boot is on. The stock BC-250 BIOS has no Secure Boot option, so this result means a modified BIOS (turn it off under Security > Secure Boot) or a wrong read: run `Confirm-SecureBootUEFI` as administrator and report the result in an issue. |
+| `Secure Boot` | Windows does not load a test-signed driver while Secure Boot is on. The stock BC-250 BIOS has no Secure Boot option, and the line then shows `off (not built into the firmware)`. A `fail` here means a modified BIOS (turn it off under Security > Secure Boot) or a wrong read: run `Confirm-SecureBootUEFI` as administrator and report the result in an issue. |
 | `Visual C++ runtime` | Install the Microsoft Visual C++ 2015-2022 Redistributable (x64). |
 | `free space` | Make 2 GB free on the system drive. |
-| `GPU firmware` | The computer cannot reach the download addresses, or a file has a different SHA256. Connect the computer to the internet, or download the files on another computer and use `install.cmd -FirmwareDir <folder>`. |
-| `package integrity` | The unpacked files do not match `manifest.json`. Download the zip file again and unpack it again. |
+| `GPU firmware` | The computer cannot reach the download addresses, or a file has a different SHA256. Connect the computer to the internet, or download the files on another computer and use `install.cmd -FirmwareDir <folder>` in the folder `files` of the package. |
+| `package integrity` | The unpacked files do not match `manifest.json`. Download the zip file again and unpack the whole zip file again. The folder `files` on its own reports `missing setup.exe`: keep `setup.exe` and `files` together in one folder. |
 
 ## The installer stops in the middle
 
 The installer prints `stopped at step: ...` and names the cause. Correct the cause and run `install.cmd` again
-from the same package folder. The installer skips the steps that are complete and continues at the step that
-failed.
+from the same `files` folder of the package. The installer skips the steps that are complete and continues at the
+step that failed.
 
 A file that Windows holds open cannot be overwritten. The installer renames it to `<name>.old-<time>`, copies
 the new file and deletes the old copy at the next restart. This is normal.
@@ -87,16 +88,35 @@ If you want the driver off the computer, start Windows without the driver, as th
 1. Hold `Shift` and select Restart.
 2. Select Troubleshoot > Advanced options > Startup Settings > Restart.
 3. Push `3` for "Enable low-resolution video", or `4` for Safe Mode.
-4. Run `uninstall.cmd` from the package folder or from `C:\Program Files\amdgpu-wddm`.
+4. Run `uninstall.cmd` from the folder `files` of the package or from `C:\Program Files\amdgpu-wddm`.
+
+## The uninstaller of 0.7.216.100-tester.28 stops
+
+It stops before it removes anything, and the installation stays as it was. Install 0.7.216.100-tester.29 or
+later first, then run `uninstall.cmd` again. [Installation](Installation), section 11, also gives one `icacls`
+command that removes 0.7.216.100-tester.28 without a newer installation.
 
 ## Device Manager shows Code 43
 
-Code 43 means that Windows started the driver and the driver stopped its own start. The desktop then runs on
-the Microsoft Basic Display Adapter.
+Code 43 means that the start of the driver did not complete. Either the driver stopped its own start, or Windows
+stopped the device a moment after the start. The desktop then runs on the Microsoft Basic Display Adapter.
 
-### Collect this first
+### Send the details that the installer collected
 
-Open PowerShell as administrator and run these two commands. Keep the output:
+From release 0.7.216.100-tester.29 on, the installer collects the details by itself when the driver does not
+start. It writes one text file, `diagnostics-<time>.txt`, next to its log in `C:\ProgramData\amdgpu-wddm\installer`,
+and prints its path in its last lines. The setup window puts the same text into its support file as
+`run-<n>-diagnostics.txt`. amdgpu-wddm Control collects the same details into its support report. Send one of
+these files with your issue.
+
+From the same release on, the driver writes a stop record when Windows stops the device after a start that
+nothing confirmed. It is under `HKLM\SYSTEM\CurrentControlSet\Services\bc250kmd\Parameters\StopRecord`. You do
+not need to turn anything on, and the support report holds it.
+
+### Collect this by hand
+
+With an older release, or if you have no such file, open PowerShell as administrator and run these two
+commands. Keep the output:
 
 ```
 Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\bc250kmd\Parameters | Select-Object StageHistory, LastStage, UnconfirmedStarts, KeepStatus
@@ -123,18 +143,23 @@ attach it to your issue. It is small. Then set `KeepLog` back to 0.
 
 One known cause of a refused start is the picture that the firmware hands to Windows. The driver reads the
 display timing that the firmware left running and matches it with the screen that Windows received. On our test
-board the firmware always hands over the native mode of the monitor. A board that hands over a small mode, for
-example 800x600, is a case that is under investigation in
+board the firmware always hands over the native mode of the monitor. Reports of a refused start are collected in
 [issue #38](https://github.com/D-Ogi/amdgpu-wddm/issues/38).
 
 Up to release 0.7.216.100-tester.27 the driver refused the start when the board sent HDMI signals through a passive
 DP-to-HDMI adapter. From 0.7.216.100-tester.28 on, the driver starts with such an adapter and keeps the mode that
-the board chose at power-on: one mode only, no sound over HDMI, and a restart of Windows after a cable change.
+the board chose at power-on: one mode only and a restart of Windows after a cable change. From
+0.7.216.100-tester.29 on, the sound goes over HDMI too, and Windows gets the name of the monitor.
 
-The driver still refuses the start in two cases:
+Up to 0.7.216.100-tester.28 the driver also refused the start when the firmware scaled a small picture to a
+larger signal, for example 1024x768 to a 1920x1080 link. From 0.7.216.100-tester.29 on, the driver starts in this
+case and keeps that mode.
 
-- The firmware scales a small picture, for example 800x600, to a larger signal.
+The driver still refuses the start in these cases:
+
 - The picture runs on the second display pipe.
+- The driver cannot read the state of the chip, or that state is in the middle of a change. The driver then
+  writes the registers that it read into the start record, so your report tells us the mode of your monitor.
 
 From tester.28 on, `verify.cmd` in `C:\Program Files\amdgpu-wddm` shows the step that failed and the measured
 timing values. Attach its output to your issue. To test, connect the monitor with a DisplayPort cable directly,
@@ -176,12 +201,25 @@ compositor crashed, make a bug report: a crash can still be a defect of the driv
 `verify.cmd` reports `GPU desktop path` with `closed by the driver` or `last boot died in a session`, and the
 desktop runs on the CPU route.
 
-Run `install.cmd -Repair`. It sets the switches of the release back and restarts Windows. The application has
+Run `install.cmd -Repair` as administrator in the folder `files` of the package. It sets the switches of the
+release back and restarts Windows. The application has
 the same action: the status card of its Home page offers "Turn the faster desktop back on", and the change
 applies after the next restart of Windows. A normal installation and an upgrade keep the closed path and name it
 in their report, because the driver closed it for a reason.
 
 If the driver closes the path a second time, make a bug report instead of a second repair.
+
+## A game freezes after an update to 0.7.216.100-tester.29
+
+From 0.7.216.100-tester.29 on, the driver uses a new way to give the graphics engine the page tables of a
+program. If a game freezes or loses its picture, and it did not do this with the earlier release, set the old way
+back. Open a command prompt as administrator and run:
+
+```
+reg add HKLM\SYSTEM\CurrentControlSet\Services\bc250kmd\Parameters /v EnableRingVmFlush /t REG_DWORD /d 0 /f
+```
+
+Restart Windows. Then send us the support report, and tell us whether the problem stays with the value 0.
 
 ## How to report a problem
 
@@ -201,5 +239,10 @@ the Direct3D 12 and Vulkan capabilities.
 
 Before the preview, the application removes your user name, your profile path, the computer name, MAC
 addresses, e-mail addresses, and every value on a line that names a serial number, machine ID, product ID or
-UUID. Versions, hashes and hardware IDs stay, because we need them. If you find personal data in the preview,
-do not send the file, and say so in the issue.
+UUID. It also removes the account name of every other `C:\Users\<name>` path, the security identifiers, and the
+computer name of an event entry. Versions, hashes and hardware IDs stay, because we need them. If you find
+personal data in the preview, do not send the file, and say so in the issue.
+
+Up to release 0.7.216.100-tester.28 the application did not remove the serial numbers, machine IDs, product IDs
+and UUIDs, because of a defect. Release 0.7.216.100-tester.29 fixes it. Make a new report with tester.29 or later,
+and read the preview before you send it.
