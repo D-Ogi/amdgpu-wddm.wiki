@@ -2,7 +2,8 @@
 
 ## Quick start
 
-For a BC-250 that already runs Windows 11 with Secure Boot off and a monitor on the DisplayPort output:
+For a BC-250 that already runs Windows 11 Home or Pro, version 23H2, 24H2 or 25H2 ([Windows versions](#windows-versions)),
+with Secure Boot off and a monitor on the DisplayPort output:
 
 1. Open the [Releases page](https://github.com/D-Ogi/amdgpu-wddm/releases). Under the newest release, click
    **Assets** to open its list of files.
@@ -43,8 +44,9 @@ Use this package on a BC-250 only. On every other computer the installer stops a
   cable change. From 0.7.216.100-tester.29 on, the sound goes over HDMI too. DP-to-DVI and DP-to-VGA adapters are
   not tested. Read the note in [Troubleshooting](Troubleshooting).
 - A keyboard on the board.
-- Windows 11 x64, build 22000 or later, installed and working. During the Windows installation the board uses
-  the Microsoft Basic Display Adapter of Windows, which draws the picture with the processor.
+- Windows 11 x64 Home or Pro, version 23H2, 24H2 or 25H2, installed and working. The table below gives the
+  versions. During the Windows installation the board uses the Microsoft Basic Display Adapter of Windows, which
+  draws the picture with the processor.
 - A local account with administrator rights.
 - 2 GB of free space on the system drive.
 - The Microsoft Visual C++ 2015-2022 Redistributable (x64), from
@@ -54,6 +56,24 @@ Use this package on a BC-250 only. On every other computer the installer stops a
   project. Section 6 says what to do without an internet connection.
 
 You do not need a second graphics card. The BC-250 GPU drives the monitor.
+
+### Windows versions
+
+We support the three newest versions of Windows 11 that Microsoft releases to everyone, and the newer ones when
+they come out. Use Windows 11 Home or Pro from the official Microsoft ISO file or the Media Creation Tool.
+
+| Windows 11 | Build | Status |
+|---|---|---|
+| 25H2 | 26200 | Supported. It runs on our test board. The driver tests on it are in progress. |
+| 24H2 | 26100 | Supported. It runs on our test board. The driver tests on it are in progress. |
+| 23H2 | 22631 | Supported. Our test board runs the driver on Windows 11 Pro 23H2 every day. |
+| A newer version for everyone | | Supported. |
+| IoT Enterprise LTSC 2024, Enterprise LTSC 2024 | 26100 | Not tested. These editions remove parts of Windows. Use Home or Pro. |
+| Insider Preview (Canary, Dev, Beta) | | Not supported. |
+| 22H2, 21H2 | 22621, 22000 | Not supported. Update Windows first. |
+| Windows 10, Windows Server | | Not supported. |
+
+To see your version, push `Win`+`R`, type `winver` and push `Enter`.
 
 ## 2. BIOS setup
 

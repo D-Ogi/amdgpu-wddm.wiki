@@ -10,8 +10,8 @@ The table names the check that fails. Then find the matching section below.
 
 ## Windows Setup asks for a missing media driver
 
-Before Windows is installed, Windows Setup can show "A media driver your computer needs is missing" (in Polish:
-"Brak sterownika nośnika wymaganego przez komputer"), with an empty driver list. This message does not come from
+Before Windows is installed, Windows Setup can show "A media driver your computer needs is missing",
+with an empty driver list. This message does not come from
 amdgpu-wddm and is not about the graphics card. Windows installs on the BC-250 with no graphics driver: Setup uses
 the picture that the firmware gives.
 
@@ -52,6 +52,20 @@ step that failed.
 
 A file that Windows holds open cannot be overwritten. The installer renames it to `<name>.old-<time>`, copies
 the new file and deletes the old copy at the next restart. This is normal.
+
+## The Windows loading screen stops, but the startup sound plays
+
+Most likely Windows started, but the start of the driver did not complete, and the screen still shows the last
+picture of the start. This is probably the problem of [Device Manager shows Code 43](#device-manager-shows-code-43)
+(GitHub issue #38).
+
+1. Start Windows without the driver, as [Start Windows without the driver](#start-windows-without-the-driver)
+   says. If you cannot see the desktop, switch the board off with the power button while the loading screen
+   shows, two times. At the third start Windows opens its recovery screen. Select Advanced options >
+   Troubleshoot > Advanced options > Startup Settings > Restart, then push `4` for Safe Mode.
+2. In Safe Mode, collect the details as [Device Manager shows Code 43](#device-manager-shows-code-43) says, and
+   add them to GitHub issue #38. Tell us your Windows edition and version (`winver`).
+3. Run `uninstall.cmd` from `C:\Program Files\amdgpu-wddm`.
 
 ## The screen stays black after a restart
 
