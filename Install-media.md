@@ -114,7 +114,8 @@ board, and look at the list in **Boot Override** again.
 ## 6. Install Windows
 
 1. Choose the language and select **Install now**.
-2. Setup asks for the product key. Give the key of your licence.
+2. Setup asks for the product key. Select **I don't have a product key**. Windows installs and runs without a
+   key, and our driver needs no key.
 3. Choose the edition **Windows 11 Home** or **Windows 11 Pro**. The ISO file holds more than one edition.
 4. Choose **Custom: Install Windows only (advanced)**.
 5. Select the lines of your NVMe drive and delete them, one after the other, until the whole drive is
