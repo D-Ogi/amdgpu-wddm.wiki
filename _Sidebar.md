@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Installation](Installation)
+- [Make the Windows 11 stick](Install-media)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

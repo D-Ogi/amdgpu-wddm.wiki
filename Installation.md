@@ -99,10 +99,14 @@ memory.
 
 ## 3. Install Windows 11
 
-Install Windows 11 the normal way, from the official Microsoft ISO file or the Microsoft Media Creation Tool.
-Write it to a USB stick, start the board from the stick and let Windows use the whole NVMe drive.
+Install Windows 11 from the official Microsoft ISO file or the Microsoft Media Creation Tool. Write it to a USB
+stick, start the board from the stick and let Windows use the whole NVMe drive.
 
-Nothing special is needed here. The picture comes from the firmware and then from the Microsoft Basic Display
+One step is not the normal one: the board has no TPM 2.0 and no Secure Boot, so Windows 11 Setup stops with a
+message that this PC cannot run Windows 11. The stick must switch that check off.
+[Make the Windows 11 stick](Install-media) gives every step, from the download to the first logon.
+
+Nothing else is special here. The picture comes from the firmware and then from the Microsoft Basic Display
 Adapter. The desktop is slow, because the processor draws it. This changes after the driver installation.
 
 When Windows is on the desktop, make a local account with administrator rights, or use the account you made
